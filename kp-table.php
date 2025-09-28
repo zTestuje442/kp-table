@@ -1,10 +1,10 @@
 <?php
 /**
- * Plugin Name: kp-table
- * Description: Tabela ofert domów/mieszkań z historią cen i panelem administracyjnym.
+ * Plugin Name: modern-estates-table
+ * Description: Tabela ofert domów/mieszkań z historią cen.
  * Version: 1.0.0
  * Author: Alek
- * Text Domain: kp-table
+ * Text Domain: modern-estates-table
  * Domain Path: /languages
  */
 
@@ -26,7 +26,7 @@ register_activation_hook( __FILE__, ['MET\\DB', 'activate'] );
 
 // I18n
 add_action( 'init', function () {
-	load_plugin_textdomain( 'kp-table', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	load_plugin_textdomain( 'modern-estates-table', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 } );
 
 // Uruchomienie modułów

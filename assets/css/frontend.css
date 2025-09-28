@@ -1,0 +1,175 @@
+:root {
+  --met-bg: #fff;
+  --met-text: #1f2937;
+  --met-muted: #6b7280;
+  --met-accent: #2563eb;
+  --met-success: #16a34a;
+  --met-warning: #f59e0b;
+  --met-border: #e5e7eb;
+  --met-row: #f9fafb;
+}
+
+.met-table-wrap { overflow-x: auto; }
+
+.met-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--met-bg);
+  color: var(--met-text);
+  border-bottom: 1px solid var(--met-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,.06);
+}
+
+.met-table thead th {
+  position: sticky;
+  top: 0;
+  background: #f3f4f6;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--met-border);
+  white-space: nowrap;
+}
+
+.met-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--met-border);
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.met-table tbody tr:nth-child(even) { background: var(--met-row); }
+.met-table tbody tr:hover { background: #eef2ff; }
+
+.met-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.met-status.is-available { background: #ecfdf5; color: var(--met-success); }
+.met-status.is-reserved { background: #fff7ed; color: var(--met-warning); }
+
+.met-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--met-border);
+  background: #fff;
+  color: var(--met-text);
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.met-table .met-btn:hover,
+.met-table .met-btn:focus {
+  background-color: #F3E1C3; /* Twój kolor */
+  color: #fff;
+  text-decoration: none !important;
+  border-color: #F3E1C3;
+}
+
+
+.met-btn:hover { border-color: var(--met-accent); color: var(--met-accent); }
+.met-btn.met-btn-link {
+  border: none;
+  padding: 0;
+  color: var(--met-accent);
+  background: transparent;
+}
+
+.met-card {
+  color: var(--met-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.met-card:hover { text-decoration: underline; }
+
+/* Modal */
+.met-modal { display: none; }
+.met-modal[aria-hidden="false"] { display: block; }
+.met-modal__overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.4);
+}
+.met-modal__dialog {
+  position: fixed; inset: 50% auto auto 50%;
+  transform: translate(-50%,-50%);
+  width: min(800px, 92vw);
+  background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,.25);
+}
+.met-modal__close {
+  position: absolute; top: 10px; right: 12px; border: none; background: transparent;
+  font-size: 28px; line-height: 1; cursor: pointer; color: var(--met-muted);
+}
+.met-modal__content { padding: 18px; }
+.met-modal__dialog h3 { margin: 0; padding: 16px 22px; background: #f3f4f6; border-bottom: 1px solid var(--met-border); }
+
+.met-modal table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.met-modal table th, .met-modal table td {
+  border-bottom: 1px solid var(--met-border);
+  padding: 10px 8px;
+  text-align: left;
+}
+
+/* Responsywność: mobilne etykiety */
+@media (max-width: 900px) {
+  .met-table thead { display: none; }
+  .met-table, .met-table tbody, .met-table tr, .met-table td { display: block; width: 100%; }
+  .met-table tr { border-bottom: 1px solid var(--met-border); }
+  .met-table td { display: flex; justify-content: space-between; gap: 16px; }
+  .met-table td::before {
+    content: attr(data-col);
+    font-weight: 600;
+    color: var(--met-muted);
+  }
+}
+
+/* Pola filtrów */
+.met-filter input[type="text"],
+.met-filter select {
+  flex: 1 1 25%;
+  max-width: 10%;
+  min-width: 180px;
+}
+
+.met-filter--price input[type="range"] {
+  flex: 1 1 25%;
+  max-width: 10%;
+  min-width: 200px;
+}
+
+/* Sortowanie: kursor i strzałki */
+.met-table th.met-sortable { cursor: pointer; user-select: none; }
+.met-table th.met-sorted-asc::after  { content: " ▲"; font-size: 11px; color: var(--met-muted); }
+.met-table th.met-sorted-desc::after { content: " ▼"; font-size: 11px; color: var(--met-muted); }
+
+/* Nadpisanie ramek tylko w tabeli wtyczki */
+.met-table td,
+.met-table th {
+  border-left: none;
+  border-right: none;
+}
+
+/* Opcjonalnie pełna kontrola linii poziomych */
+.met-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.met-table thead th,
+.met-table tbody td {
+  border-top: 1px solid var(--met-border);
+  border-bottom: 1px solid var(--met-border);
+}
+
